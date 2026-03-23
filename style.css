@@ -1,0 +1,165 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    background: #141414;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+h1 {
+    text-align: center;
+    padding: 20px;
+    color: #e50914;
+}
+
+/* SEARCH */
+#search {
+    display: block;
+    margin: 10px auto;
+    padding: 10px;
+    width: 300px;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+}
+
+/* FILTER BUTTONS */
+.filters {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.filters button {
+    margin: 5px;
+    padding: 10px 15px;
+    background: #333;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.filters button:hover {
+    background: #e50914;
+}
+
+/* MOVIE GRID */
+#movies {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 10px;
+}
+
+/* MOVIE CARD */
+.movie {
+    width: 160px;
+    margin: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.movie img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+/* HOVER EFFECT */
+.movie:hover {
+    transform: scale(1.1);
+}
+
+.movie h3 {
+    font-size: 14px;
+    margin-top: 5px;
+    text-align: center;
+}
+
+/* PAGINATION */
+.pagination {
+    text-align: center;
+    margin: 20px;
+}
+
+.pagination button {
+    padding: 10px 15px;
+    margin: 5px;
+    background: #333;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.pagination button:hover {
+    background: #e50914;
+}
+
+/* ===== DETAIL PAGE ===== */
+
+/* PLAYER */
+#player {
+    width: 80%;
+    margin: 20px auto;
+}
+
+video {
+    width: 100%;
+    max-height: 500px;
+    background: black;
+    border-radius: 10px;
+}
+
+/* EPISODES */
+#episodes {
+    text-align: center;
+    margin: 20px;
+}
+
+#episodes button {
+    margin: 5px;
+    padding: 10px 15px;
+    background: #333;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+#episodes button:hover {
+    background: #e50914;
+}
+
+/* SCROLLBAR (optional đẹp hơn) */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #e50914;
+    border-radius: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .movie {
+        width: 45%;
+    }
+
+    #search {
+        width: 80%;
+    }
+
+    #player {
+        width: 95%;
+    }
+}

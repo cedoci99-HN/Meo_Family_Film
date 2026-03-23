@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>🎬 Movie App</h1>
+
+<!-- SEARCH -->
+<input id="search" placeholder="Tìm phim...">
+
+<!-- FILTER -->
+<div class="filters">
+    <button onclick="loadLatest()">Mới cập nhật</button>
+    <button onclick="loadGenre('hanh-dong')">Hành động</button>
+    <button onclick="loadGenre('tinh-cam')">Tình cảm</button>
+    <button onclick="loadCountry('au-my')">Âu Mỹ</button>
+    <button onclick="loadYear('2024')">2024</button>
+</div>
+
+<!-- MOVIE LIST -->
+<div id="movies"></div>
+
+<!-- PAGINATION -->
+<div class="pagination">
+    <button onclick="prevPage()">Prev</button>
+    <span id="page">1</span>
+    <button onclick="nextPage()">Next</button>
+</div>
+
+<script src="api.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

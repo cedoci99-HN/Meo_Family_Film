@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Xem phim</title>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+</head>
+<body>
+
+<h1 id="title">Loading...</h1>
+<div id="player"></div>
+<div id="episodes"></div>
+
+<script>
+async function init() {
+
+    const slug = new URLSearchParams(window.location.search).get("slug");
+
+    const res = await fetch(`https://ophim1.com/phim/${slug}`);
+    const data = await res.json();
+
+    console.log(data);
+
+    document.getElementById("title").innerText = data.movie.name;
+
+    const episodes = data.episodes[0].server_data;
+
+    renderEpisodes(episodes);
+
+    playVideo(episodes[0].link_m3u8);
+}
+
+function renderEpisodes(list) {
+    let html = "";
+
+    list.forEach(ep => {
+        html += `
+            <button onclick="playVideo('${ep.link_m3u8}')">
+                ${ep.name}
+            </button>
+        `;
+    });
+
+    document.getElementById("episodes").innerHTML = html;
+}
+
+function playVideo(link) {
+    const player = document.getElementById("player");
+
+    player.innerHTML = `<video id="video" controls autoplay width="800"></video>`;
+
+    const video = document.getElementById("video");
+
+    if (Hls.isSupported()) {
+        const hls = new Hls();
+        hls.loadSource(link);
+        hls.attachMedia(video);
+    } else {
+        video.src = link;
+    }
+}
+
+init();
+</script>
+
+</body>
+</html>
